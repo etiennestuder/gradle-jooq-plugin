@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         java-version: [ "21", "25" ]
-        gradle-version: [ "8.6", "8.14.5", "9.0.0", "9.8.0" ]
+        gradle-version: [ "8.6", "8.14.9", "9.0.0", "9.9.4" ]
     steps:
       - name: Check out project
         uses: actions/checkout@v6
