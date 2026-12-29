@@ -1,0 +1,6 @@
+interface:
+  display_name: "Upgrade jOOQ"
+  short_description: "Upgrade jOOQ, H2 and Develocity in one pull request"
+
+policy:
+  allow_implicit_invocation: false
