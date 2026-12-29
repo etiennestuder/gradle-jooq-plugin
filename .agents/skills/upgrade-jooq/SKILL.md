@@ -63,9 +63,8 @@ Find all references to the current version (from `gradle/libs.versions.toml`) wi
      behind jOOQ, and XSDs of unreleased versions can already be online.
    - Changelog: `+ Next - Upgrade to jOOQ <version>.` Replace `TBD`; keep any other
      text already on the `Next` line. Leave released entries alone.
-
-Keep the two `useVersion '3.20.1'` / `useVersion("3.20.1")` snippets in the README
-section on overriding the config XML schema version. They are fixed examples.
+   - Exception: keep the two `useVersion '3.20.1'` / `useVersion("3.20.1")` snippets in the
+     section on overriding the config XML schema version. They are fixed examples.
 
 ## 2. Commit: upgrade H2
 
