@@ -38,10 +38,11 @@ than the toolchain in `build.gradle`, stop and ask: raising the Java baseline is
 separate decision.
 
 Report current and target versions, then continue without waiting for confirmation.
-A dependency is up to date only if every reference to it is, apart from the exceptions
-below. Dependabot bumps only the root build, so search the whole repository, not just the
-root build. Skip the commit for an up-to-date dependency. If nothing needs upgrading, report
-that and stop.
+A dependency is up to date only if every reference to it is. Versions pinned on purpose do
+not count: the exceptions below, and the versions that tests set to override the default.
+Dependabot bumps only the root build, so search the whole repository, not just the root
+build. Skip the commit for an up-to-date dependency. If nothing needs upgrading, report that
+and stop.
 
 ## 1. Commit: upgrade jOOQ
 
@@ -53,7 +54,8 @@ which Dependabot does not bump) with `git grep -nF '<old>'`, then update these f
    `src/main/groovy/nu/studer/gradle/jooq/JooqExtension.java`.
 3. **Func test class** – every reference in
    `src/test/groovy/nu/studer/gradle/jooq/JooqFuncTest.groovy`, including the expected
-   dependency output of all editions.
+   dependency output of all editions. Versions that a test sets to override the default
+   stay as they are.
 4. **Examples** – every jOOQ version under `example/`, with one exception: never upgrade
    jOOQ in `example/specify_jooq_config_xml_schema_version/build.gradle`. Both its
    `useVersion` and its `version = …` stay on `3.20.1`.
