@@ -9,14 +9,12 @@ disable-model-invocation: true
 
 # Upgrade jOOQ
 
-Upgrade jOOQ (default: the latest release), H2 and the Develocity Gradle plugin,
-and open one pull request with one commit per upgrade. H2 and the Develocity Gradle
-plugin always go to their latest release.
+Upgrade jOOQ, H2 and the Develocity Gradle plugin, and open one pull request with one
+commit per upgrade. All three go to their latest release, unless the invocation names a
+jOOQ version.
 
 Run autonomously: invoking this skill is the approval to commit, push and open the
 pull request. Wait for the user only where this skill says to stop.
-
-Use the jOOQ version named in the invocation, if any.
 
 ## Ground rules
 
