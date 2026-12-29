@@ -39,9 +39,9 @@ separate decision.
 
 Report current and target versions, then continue without waiting for confirmation.
 A dependency is up to date only if every reference to it is, apart from the exceptions
-below. Dependabot bumps only the root build, so check examples, tests and README too.
-Skip the commit for an up-to-date dependency. If nothing needs upgrading, report that
-and stop.
+below. Dependabot bumps only the root build, so search the whole repository, not just the
+root build. Skip the commit for an up-to-date dependency. If nothing needs upgrading, report
+that and stop.
 
 ## 1. Commit: upgrade jOOQ
 
