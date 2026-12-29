@@ -54,9 +54,9 @@ Find all references to the current version (from `gradle/libs.versions.toml`) wi
 3. **Func test class** – every reference in
    `src/test/groovy/nu/studer/gradle/jooq/JooqFuncTest.groovy`, including the expected
    dependency output of all editions.
-4. **Examples** – every jOOQ version under `example/`, with one exception: keep
-   `useVersion '3.20.1'` in `example/specify_jooq_config_xml_schema_version/build.gradle`.
-   The `version = '…'` in that file is upgraded as usual.
+4. **Examples** – every jOOQ version under `example/`, with one exception: never upgrade
+   jOOQ in `example/specify_jooq_config_xml_schema_version/build.gradle`. Both its
+   `useVersion` and its `version = …` stay on `3.20.1`.
 5. **README**:
    - Default-version snippets (`version = '…'`, `version.set("…")`).
    - The `jOOQ <major>.<minor>.x` wording.

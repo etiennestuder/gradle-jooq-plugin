@@ -21,7 +21,7 @@ dependencies {
 }
 
 jooq {
-    version = '3.21.10' // set jOOQ version used at task execution time
+    version = '3.20.1' // set jOOQ version used at task execution time
 
     configurations {
         main {
