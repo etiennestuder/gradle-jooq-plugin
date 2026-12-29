@@ -65,7 +65,7 @@ Find all references to the current version (from `gradle/libs.versions.toml`) wi
      `Upgrade to jOOQ …` sentence on the `Next` line; keep any other text on it. Leave
      released entries alone.
    - Exception: keep the two `useVersion '3.20.1'` / `useVersion("3.20.1")` snippets in the
-     section on overriding the config XML schema version. They are fixed examples.
+     section on overriding the config XML schema version.
 
 ## 2. Commit: upgrade H2
 
