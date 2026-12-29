@@ -97,15 +97,15 @@ Leave other settings plugins alone.
 
 ## Verify
 
-After each commit, run the tests on the default JDK, and on JDK 21, the oldest JDK of
-the matrix in `.github/workflows/gradle-build.yml`:
+After each commit, run the tests on the default JDK, and on JDK 21 with the newest
+Gradle 8 version of the matrix in `.github/workflows/gradle-build.yml`:
 
 ```bash
 ./gradlew build
 ```
 
 ```bash
-./gradlew build -PtestJavaRuntimeVersion=21
+./gradlew build -PtestJavaRuntimeVersion=21 -PtestGradleVersion=<newest 8.x>
 ```
 
 On the final state, build **every** example, with no exceptions:
