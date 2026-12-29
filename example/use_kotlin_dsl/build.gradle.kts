@@ -15,7 +15,7 @@ dependencies {
 }
 
 jooq {
-    version.set("3.20.11")
+    version.set("3.21.10")
     edition.set(JooqEdition.OSS)
 
     configurations {
