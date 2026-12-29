@@ -55,7 +55,6 @@ tasks.named('generateJooq').configure { allInputsDeclared = false }
         result.task(':generateJooq').outcome == TaskOutcome.SUCCESS
     }
 
-    @Requires({ (determineGradleVersion().baseVersion >= GradleVersion.version('7.0')) })
     void "can invoke jOOQ task from configuration DSL with Gradle configuration cache enabled"() {
         given:
         buildFile << buildWithJooqPluginDSL()
@@ -770,7 +769,6 @@ generateJooq {
         result.task(':generateJooq').outcome == TaskOutcome.SUCCESS
     }
 
-    @Requires({ (determineGradleVersion().baseVersion >= GradleVersion.version('8.6')) })
     void "can invoke jOOQ task and use default JVM toolchain"() {
         given:
         buildFile << buildWithJooqPluginDSL()
@@ -797,7 +795,6 @@ generateJooq {
         result.output.contains('Running jOOQ task with JDK 21')
     }
 
-    @Requires({ (determineGradleVersion().baseVersion >= GradleVersion.version('8.6')) })
     void "can invoke jOOQ task and override default JVM toolchain"() {
         given:
         buildFile << buildWithJooqPluginDSL()
@@ -827,7 +824,6 @@ generateJooq {
         result.output.contains('Running jOOQ task with JDK 21')
     }
 
-    @Requires({ (determineGradleVersion().baseVersion >= GradleVersion.version('7.3')) })
     void "can invoke jOOQ task from configuration DSL with Gradle configuration cache enabled and using toolchain"() {
         given:
         buildFile << buildWithJooqPluginDSL()
