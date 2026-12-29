@@ -11,7 +11,11 @@ disable-model-invocation: true
 # Upgrade jOOQ
 
 Upgrade jOOQ (default: the latest release), H2 and the Develocity Gradle plugin,
-and open one pull request with one commit per upgrade.
+and open one pull request with one commit per upgrade. H2 and the Develocity Gradle
+plugin always go to their latest release.
+
+Run autonomously: invoking this skill is the approval to commit, push and open the
+pull request. Wait for the user only where this skill says to stop.
 
 Use the jOOQ version named in the invocation, if any.
 
@@ -37,8 +41,8 @@ Check the minimum JDK of the target jOOQ version (open source edition) in the
 than the toolchain in `build.gradle`, stop and ask: raising the Java baseline is a
 separate decision.
 
-Report current and target versions before changing anything. Skip the commit for a
-dependency that is already up to date.
+Report current and target versions, then continue without waiting for confirmation.
+Skip the commit for a dependency that is already up to date.
 
 ## 1. Commit: upgrade jOOQ
 
@@ -51,7 +55,9 @@ Find all references to the current version (from `gradle/libs.versions.toml`) wi
 3. **Func test class** – every reference in
    `src/test/groovy/nu/studer/gradle/jooq/JooqFuncTest.groovy`, including the expected
    dependency output of all editions.
-4. **Examples** – every jOOQ version under `example/`.
+4. **Examples** – every jOOQ version under `example/`, with one exception: keep
+   `useVersion '3.20.1'` in `example/specify_jooq_config_xml_schema_version/build.gradle`.
+   The `version = '…'` in that file is upgraded as usual.
 5. **README**:
    - Default-version snippets (`version = '…'`, `version.set("…")`).
    - The `jOOQ <major>.<minor>.x` wording.
@@ -109,8 +115,8 @@ unexplained one.
 Commit messages: `Upgrade to jOOQ <version>`, `Upgrade to H2 <version> …`,
 `Upgrade … to Develocity Gradle plugin <version>`.
 
-Push the branch and create the pull request with the `create-gh-pr` skill if available,
-otherwise show the title and body for approval first. In the body:
+Push the branch and create the pull request. Follow the conventions of the `create-gh-pr`
+skill if available, but do not wait for approval of the draft. In the body:
 
 - List one bullet per commit.
 - State that the JAXB libraries and the version of gradle-jooq-plugin itself are unchanged.
