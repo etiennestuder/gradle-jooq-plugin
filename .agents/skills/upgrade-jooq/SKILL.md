@@ -38,12 +38,15 @@ than the toolchain in `build.gradle`, stop and ask: raising the Java baseline is
 separate decision.
 
 Report current and target versions, then continue without waiting for confirmation.
-Skip the commit for a dependency that is already up to date.
+A dependency is up to date only if every reference to it is, apart from the exceptions
+below. Dependabot bumps only the root build, so check examples, tests and README too.
+Skip the commit for an up-to-date dependency. If nothing needs upgrading, report that
+and stop.
 
 ## 1. Commit: upgrade jOOQ
 
-Find all references to the current version (from `gradle/libs.versions.toml`) with
-`git grep -nF '<old>'`, then update these five groups:
+Find all references to the current version (`DEFAULT_VERSION` in `JooqExtension.java`,
+which Dependabot does not bump) with `git grep -nF '<old>'`, then update these five groups:
 
 1. **Build dependency** – `jooq` in `gradle/libs.versions.toml`.
 2. **Production class** – `DEFAULT_VERSION` in
@@ -89,7 +92,7 @@ Leave other settings plugins alone.
 
 ## Verify
 
-After the jOOQ commit and again after the H2 commit:
+After each commit:
 
 ```bash
 ./gradlew build
