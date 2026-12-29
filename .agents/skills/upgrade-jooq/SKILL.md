@@ -13,18 +13,18 @@ Upgrade jOOQ, H2 and the Develocity Gradle plugin, and open one pull request wit
 commit per upgrade. All three go to their latest release, unless the invocation names a
 jOOQ version.
 
-Run autonomously: invoking this skill is the approval to commit, push and open the
-pull request. Wait for the user only where this skill says to stop.
-
 ## Ground rules
 
-- Verify every version against its repository. Never take one from memory.
+- Run autonomously: invoking this skill is the approval to commit, push and open the
+  pull request. Wait for the user only where this skill says to stop.
 - Do not touch the JAXB libraries.
 - Do not change the version of gradle-jooq-plugin itself (`version` in `build.gradle`,
   `id 'nu.studer.jooq' version …` in examples and README). That belongs to release preparation.
 - Start a new branch `upgrade-jooq-<version>` from the freshly fetched `origin/main`.
 
 ## 0. Resolve the versions
+
+Look up every version; never take one from memory.
 
 | What | Source (`<release>` element) |
 |---|---|
@@ -61,8 +61,9 @@ Find all references to the current version (from `gradle/libs.versions.toml`) wi
    - All `jooq-codegen-<xsd>.xsd` links. Use the newest XSD that is not newer than the
      target jOOQ version, and check that its URL returns HTTP 200. The XSD often lags
      behind jOOQ, and XSDs of unreleased versions can already be online.
-   - Changelog: `+ Next - Upgrade to jOOQ <version>.` Replace `TBD`; keep any other
-     text already on the `Next` line. Leave released entries alone.
+   - Changelog: `+ Next - Upgrade to jOOQ <version>.` Replace `TBD` or an earlier
+     `Upgrade to jOOQ …` sentence on the `Next` line; keep any other text on it. Leave
+     released entries alone.
    - Exception: keep the two `useVersion '3.20.1'` / `useVersion("3.20.1")` snippets in the
      section on overriding the config XML schema version. They are fixed examples.
 
@@ -88,7 +89,7 @@ Leave other settings plugins alone.
 
 ## Verify
 
-After the jOOQ and H2 commits:
+After the jOOQ commit and again after the H2 commit:
 
 ```bash
 ./gradlew build
@@ -102,16 +103,16 @@ for e in example/*/; do
 done
 ```
 
-Investigate every failure and report it; do not open the pull request with an
-unexplained one.
+Investigate every failed build, of the plugin or an example. If the upgrade cannot fix
+it, stop and report it instead of opening the pull request.
 
 ## Pull request
 
-Commit messages: `Upgrade to jOOQ <version>`, `Upgrade to H2 <version> …`,
-`Upgrade … to Develocity Gradle plugin <version>`.
+Commit messages: `Upgrade to jOOQ <version>`, `Upgrade to H2 <version>` and
+`Upgrade to Develocity Gradle plugin <version>`.
 
 Push the branch and create the pull request without waiting for approval of the draft.
-In the body:
+Title it `The plugin uses jOOQ <version> by default`. In the body:
 
 - List one bullet per commit.
 - State that the JAXB libraries and the version of gradle-jooq-plugin itself are unchanged.
