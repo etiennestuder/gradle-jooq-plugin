@@ -48,6 +48,6 @@ java {
 tasks.named('generateJooq').configure {
     // generateJooq can be configured to use a different/specific toolchain
     launcher = javaToolchains.launcherFor {
-        languageVersion = JavaLanguageVersion.of(23)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
