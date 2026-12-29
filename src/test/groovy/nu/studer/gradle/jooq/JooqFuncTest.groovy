@@ -144,7 +144,7 @@ repositories {
 }
 
 dependencies {
-    jooqGenerator("com.h2database:h2:2.4.240")
+    jooqGenerator("com.h2database:h2:2.6.260")
 }
 
 jooq {
@@ -906,7 +906,7 @@ repositories {
 }
 
 dependencies {
-    jooqGenerator 'com.h2database:h2:2.4.240'
+    jooqGenerator 'com.h2database:h2:2.6.260'
 }
 
 jooq {
@@ -973,7 +973,7 @@ repositories {
 }
 
 dependencies {
-    jooqGenerator 'com.h2database:h2:2.4.240'
+    jooqGenerator 'com.h2database:h2:2.6.260'
 }
 
 jooq {
@@ -1035,7 +1035,7 @@ repositories {
 }
 
 dependencies {
-    jooqGenerator 'com.h2database:h2:2.4.240'
+    jooqGenerator 'com.h2database:h2:2.6.260'
 }
 
 jooq {
@@ -1075,7 +1075,7 @@ repositories {
 }
 
 dependencies {
-    jooqGenerator 'com.h2database:h2:2.4.240'
+    jooqGenerator 'com.h2database:h2:2.6.260'
 }
 
 jooq {
@@ -1111,7 +1111,7 @@ repositories {
 }
 
 dependencies {
-    jooqGenerator 'com.h2database:h2:2.4.240'
+    jooqGenerator 'com.h2database:h2:2.6.260'
     jooqGenerator project(':custom-generator')  // include sub-project that contains the custom generator strategy
 }
 
@@ -1192,7 +1192,7 @@ repositories {
 }
 
 dependencies {
-    jooqGenerator 'com.h2database:h2:2.4.240'
+    jooqGenerator 'com.h2database:h2:2.6.260'
 }
 
 jooq {
@@ -1285,7 +1285,7 @@ repositories {
 }
 
 dependencies {
-    jooqGenerator 'com.h2database:h2:2.4.240'
+    jooqGenerator 'com.h2database:h2:2.6.260'
 }
 
 def userSA = 'sa'

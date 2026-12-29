@@ -13,8 +13,8 @@ configurations {
 }
 
 dependencies {
-    flywayMigration 'com.h2database:h2:2.4.240'
-    jooqGenerator 'com.h2database:h2:2.4.240'
+    flywayMigration 'com.h2database:h2:2.6.260'
+    jooqGenerator 'com.h2database:h2:2.6.260'
 }
 
 flyway {
