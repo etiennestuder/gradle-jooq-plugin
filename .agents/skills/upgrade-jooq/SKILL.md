@@ -20,7 +20,9 @@ jOOQ version.
 - Do not touch the JAXB libraries.
 - Do not change the version of gradle-jooq-plugin itself (`version` in `build.gradle`,
   `id 'nu.studer.jooq' version …` in examples and README). That belongs to release preparation.
-- Start a new branch `upgrade-jooq-<version>` from the freshly fetched `origin/main`.
+- Start a new branch `upgrade-jooq-<version>` from the freshly fetched `origin/main`. If
+  jOOQ is up to date, name it after the first dependency that is upgraded instead:
+  `upgrade-h2-<version>` or `upgrade-develocity-<version>`.
 
 ## 0. Resolve the versions
 
@@ -66,9 +68,10 @@ which Dependabot does not bump) with `git grep -nF '<old>'`, then update these f
    - All `jooq-codegen-<xsd>.xsd` links. Use the newest XSD that is not newer than the
      target jOOQ version, and check that its URL returns HTTP 200. The XSD often lags
      behind jOOQ, and XSDs of unreleased versions can already be online.
-   - Changelog: `+ Next - Upgrade to jOOQ <version>.` Replace `TBD` or an earlier
-     `Upgrade to jOOQ …` sentence on the `Next` line; keep any other text on it. Leave
-     released entries alone.
+   - Changelog, only if `DEFAULT_VERSION` changes: `+ Next - Upgrade to jOOQ <version>.`
+     Replace `TBD` or an earlier `Upgrade to jOOQ …` sentence on the `Next` line, or
+     append the sentence if there is neither; keep any other text on it. Leave released
+     entries alone.
    - Exception: keep the two `useVersion '3.20.1'` / `useVersion("3.20.1")` snippets in the
      section on overriding the config XML schema version.
 
@@ -114,10 +117,12 @@ it, stop and report it instead of opening the pull request.
 ## Pull request
 
 Commit messages: `Upgrade to jOOQ <version>`, `Upgrade to H2 <version>` and
-`Upgrade to Develocity Gradle plugin <version>`.
+`Upgrade to Develocity Gradle plugin <version>`. If `DEFAULT_VERSION` did not change, a
+jOOQ commit is `Update references to jOOQ <version>`.
 
 Push the branch and create the pull request without waiting for approval of the draft.
-Title it `The plugin uses jOOQ <version> by default`. In the body:
+Title it `The plugin uses jOOQ <version> by default`. If `DEFAULT_VERSION` did not
+change, title it after what did. In the body:
 
 - List one bullet per commit.
 - State that the JAXB libraries and the version of gradle-jooq-plugin itself are unchanged.
