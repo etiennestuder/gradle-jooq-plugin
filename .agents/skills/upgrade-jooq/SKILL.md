@@ -3,7 +3,6 @@ name: upgrade-jooq
 description: >-
   Upgrade gradle-jooq-plugin to a new jOOQ version, together with H2 and the
   Develocity Gradle plugin, as one pull request with one commit per upgrade.
-  Runs only when the user invokes it explicitly.
 argument-hint: "[jOOQ version]"
 disable-model-invocation: true
 ---
@@ -96,7 +95,7 @@ Leave other settings plugins alone.
 After the jOOQ and H2 commits:
 
 ```bash
-./gradlew build --no-scan
+./gradlew build
 ```
 
 On the final state, build **every** example, with no exceptions:
