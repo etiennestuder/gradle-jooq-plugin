@@ -24,8 +24,7 @@ Use the jOOQ version named in the invocation, if any.
 - Do not touch the JAXB libraries.
 - Do not change the version of gradle-jooq-plugin itself (`version` in `build.gradle`,
   `id 'nu.studer.jooq' version …` in examples and README). That belongs to release preparation.
-- Work on a new branch `upgrade-jooq-<version>` in its own worktree, based on the
-  freshly fetched `origin/main`. Leave the main checkout untouched.
+- Start a new branch `upgrade-jooq-<version>` from the freshly fetched `origin/main`.
 
 ## 0. Resolve the versions
 
@@ -114,8 +113,8 @@ unexplained one.
 Commit messages: `Upgrade to jOOQ <version>`, `Upgrade to H2 <version> …`,
 `Upgrade … to Develocity Gradle plugin <version>`.
 
-Push the branch and create the pull request. Follow the conventions of the `create-gh-pr`
-skill if available, but do not wait for approval of the draft. In the body:
+Push the branch and create the pull request without waiting for approval of the draft.
+In the body:
 
 - List one bullet per commit.
 - State that the JAXB libraries and the version of gradle-jooq-plugin itself are unchanged.
