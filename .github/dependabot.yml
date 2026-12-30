@@ -16,3 +16,7 @@ updates:
       # Gradle plugins written in Groovy must use the major version that Gradle embeds
       - dependency-name: "org.apache.groovy:*"
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
