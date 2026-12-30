@@ -16,3 +16,6 @@ updates:
       # Gradle plugins written in Groovy must use the major version that Gradle embeds
       - dependency-name: "org.apache.groovy:*"
         update-types: ["version-update:semver-major"]
+      # JAXB stays on the major version that jOOQ uses
+      - dependency-name: "org.glassfish.jaxb:*"
+        update-types: ["version-update:semver-major"]

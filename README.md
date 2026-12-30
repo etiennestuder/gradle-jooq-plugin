@@ -517,7 +517,7 @@ When migrating your build from jOOQ plugin 4.x to 5.x, follow these steps:
 
 # Changelog
 
-+ Next - Upgrade to jOOQ 3.21.10.
++ Next - Upgrade to jOOQ 3.21.10. Upgrade to JAXB 4.0.10.
 + 10.2.1 - Upgrade to jOOQ 3.20.11.
 + 10.2 - Add Gradle 9 compatibility. Upgrade to jOOQ 3.20.10.
 + 10.1.1 - Upgrade to jOOQ 3.20.5.
