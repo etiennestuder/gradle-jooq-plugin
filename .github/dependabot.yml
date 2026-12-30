@@ -13,6 +13,8 @@ updates:
     schedule:
       interval: "monthly"
     ignore:
+      # The Gradle wrapper is upgraded with the upgrade-gradle-wrapper skill
+      - dependency-name: "gradle-wrapper"
       # Gradle plugins written in Groovy must use the version that Gradle embeds
       - dependency-name: "org.apache.groovy:*"
   - package-ecosystem: "github-actions"
