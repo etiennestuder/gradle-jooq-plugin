@@ -3,7 +3,7 @@ jooq = "3.21.10"
 jaxb = "4.0.10"
 h2 = "2.6.260"
 spock = "2.5-groovy-4.0"
-groovy = "4.0.33"
+groovy = "4.0.34"
 
 [libraries]
 jooq-codegen = { group = "org.jooq", name = "jooq-codegen", version.ref = "jooq" }
